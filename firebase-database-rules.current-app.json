@@ -1,0 +1,22 @@
+{
+  "rules": {
+    "ucdc-2026": {
+      ".read": "auth != null",
+      ".write": false,
+      "events": {
+        ".write": "root.child('ucdc-2026/admins').child(auth.uid).val() === true"
+      },
+      "members": {
+        ".write": "root.child('ucdc-2026/admins').child(auth.uid).val() === true"
+      },
+      "attendance": {
+        ".write": "root.child('ucdc-2026/admins').child(auth.uid).val() === true"
+      },
+      "admins": {
+        "$uid": {
+          ".write": false
+        }
+      }
+    }
+  }
+}

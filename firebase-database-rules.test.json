@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "ucdc-2026": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}

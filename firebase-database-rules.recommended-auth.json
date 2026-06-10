@@ -1,0 +1,38 @@
+{
+  "rules": {
+    "ucdc-2026": {
+      ".read": "auth != null",
+      ".write": false,
+
+      "events": {
+        ".read": "auth != null",
+        ".write": "root.child('ucdc-2026/admins').child(auth.uid).val() === true"
+      },
+
+      "members": {
+        "$uid": {
+          ".read": "auth != null",
+          ".write": "$uid === auth.uid || root.child('ucdc-2026/admins').child(auth.uid).val() === true",
+          ".validate": "newData.hasChildren(['name', 'role']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 20 && (newData.child('role').val() === 'prep' || newData.child('role').val() === 'active')"
+        }
+      },
+
+      "attendance": {
+        "$date": {
+          "$uid": {
+            ".read": "auth != null",
+            ".write": "$uid === auth.uid || root.child('ucdc-2026/admins').child(auth.uid).val() === true",
+            ".validate": "newData.hasChildren(['status', 'minutes']) && (newData.child('status').val() === 'present' || newData.child('status').val() === 'late' || newData.child('status').val() === 'early' || newData.child('status').val() === 'absent' || newData.child('status').val() === 'excusedLate' || newData.child('status').val() === 'excusedAbsent') && newData.child('minutes').isNumber() && newData.child('minutes').val() >= 0 && newData.child('minutes').val() <= 240"
+          }
+        }
+      },
+
+      "admins": {
+        "$uid": {
+          ".read": "root.child('ucdc-2026/admins').child(auth.uid).val() === true",
+          ".write": false
+        }
+      }
+    }
+  }
+}
